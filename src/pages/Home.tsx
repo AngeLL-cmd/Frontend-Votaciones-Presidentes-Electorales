@@ -57,17 +57,23 @@ const Home = () => {
 
       if (existingVoter) {
         // Actualizar datos del votante existente (por si cambió algo)
+        const updateData: any = {
+          full_name: voterData.full_name,
+          address: voterData.address,
+          district: voterData.district,
+          province: voterData.province,
+          department: voterData.department,
+          birth_date: voterData.birth_date,
+        };
+        
+        // Solo incluir photo_url si existe y no es null
+        if (voterData.photo_url) {
+          updateData.photo_url = voterData.photo_url;
+        }
+        
         const { data: updatedData, error: updateError } = await supabase
           .from("voters")
-          .update({
-            full_name: voterData.full_name,
-            address: voterData.address,
-            district: voterData.district,
-            province: voterData.province,
-            department: voterData.department,
-            birth_date: voterData.birth_date,
-            photo_url: voterData.photo_url,
-          })
+          .update(updateData)
           .eq("dni", dni)
           .select()
           .single();
